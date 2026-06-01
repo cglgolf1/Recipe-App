@@ -1,0 +1,303 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 40px;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-bar {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.search-button {
+  padding: 10px 20px;
+  background-color: #ff6347;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.recipe-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.recipe-info {
+  padding: 15px;
+}
+
+.recipe-info h3 {
+  margin: 0 0 10px 0;
+}
+
+.recipe-info a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ff6347;
+  text-decoration: none;
+  font-weight: bold;
+}
+/* Existing styles... */
+
+.view-btn {
+  margin-top: 10px;
+  background-color: #ff6347;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  text-align: left;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-header {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.modal-header img {
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+@media (max-width: 600px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+  .modal-header {
+    flex-direction: column;
+  }
+}
+
+.ingredients-section ul {
+  padding-left: 20px;
+}
+
+.instructions-section p {
+  white-space: pre-wrap; /* Maintains line breaks from the API */
+  line-height: 1.6;
+}
+/* Layout Adjustments */
+.main-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.recipes-section {
+  flex: 3;
+}
+
+/* Shopping List Styles */
+.shopping-list {
+  flex: 1;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  position: sticky;
+  top: 20px;
+  text-align: left;
+}
+
+.shopping-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.shopping-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.remove-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.clear-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Ingredient Add Buttons in Modal */
+.ingredient-add-list li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  align-items: center;
+  background: #f3f3f3;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.add-ing-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-ing-btn:hover {
+  background: #45a049;
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  .shopping-list {
+    width: 100%;
+    position: static;
+  }
+}
+/* Styling for the buttons in the sidebar */
+.list-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.print-btn {
+  width: 100%;
+  padding: 10px;
+  background: #007bff; /* Blue color for print */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.print-btn:hover {
+  background: #0056b3;
+}
+
+/* --- PRINT LOGIC --- */
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Only show the shopping list and its contents */
+  .shopping-list, .shopping-list * {
+    visibility: visible;
+  }
+
+  /* Position the shopping list at the very top left of the printed page */
+  .shopping-list {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    background: white;
+  }
+
+  /* Hide the buttons (Print, Clear, Remove "x") during printing */
+  .print-btn, 
+  .clear-btn, 
+  .remove-btn,
+  .list-actions {
+    display: none !important;
+  }
+
+  /* Add a nice header for the printed page */
+  .shopping-list h2::after {
+    content: " - My Grocery List";
+  }
+}
